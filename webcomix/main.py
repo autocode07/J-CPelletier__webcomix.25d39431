@@ -37,11 +37,16 @@ def download(name, cbz):
     """
     Downloads a predefined webcomic by name
     """
-    if name in list(supported_comics.keys()):
-        comic = Comic(*supported_comics[name])
-        comic.download(name)
-        if cbz:
-            comic.make_cbz(name, name)
+    if name not in supported_comics:
+        click.echo(f"Error: Comic '{name}' not found in supported comics.")
+        return
+
+    comic_details = supported_comics[name]
+    comic = Comic(comic_details[1], comic_details[2], comic_details[3])
+    
+    comic.download(name)
+    if cbz:
+        comic.make_cbz(name, name)
 
 
 @cli.command()
