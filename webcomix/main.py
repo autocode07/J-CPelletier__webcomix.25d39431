@@ -120,10 +120,6 @@ def custom(comic_name, start_url, next_page_xpath, image_xpath, cbz, y):
                                     comic.comic_image_selector)
     print_verification(validation)
     click.echo("Verify that the links above are correct.")
-    if y or click.confirm("Are you sure you want to proceed?"):
-        comic.download(comic_name)
-        if cbz:
-            comic.make_cbz(comic_name, comic_name)
 
 
 def print_verification(validation):
