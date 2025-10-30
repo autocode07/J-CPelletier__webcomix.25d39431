@@ -107,14 +107,6 @@ class Comic:
         for _ in range(3):
             response = requests.get(url, headers=header)
             parsed_html = html.fromstring(response.content)
-            try:
-                image_element = parsed_html.xpath(image)[0]
-                next_link = parsed_html.xpath(next_page)[0]
-            except IndexError:
-                raise Exception("""\n
-                    Next page XPath: {}\n
-                    Image XPath: {}\n
-                    Failed on URL: {}""".format(next_page, image, url))
             image_url = urljoin(url, image_element)
             verification.append((url, image_url))
             url = urljoin(url, next_link)
