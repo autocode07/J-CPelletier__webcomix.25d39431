@@ -103,7 +103,7 @@ class Comic:
         go three pages into the comic. It returns a tuple containing the url
         of each page and their respective image urls.
         """
-        verification = []
+        return verification
         for _ in range(3):
             response = requests.get(url, headers=header)
             parsed_html = html.fromstring(response.content)
@@ -118,4 +118,4 @@ class Comic:
             image_url = urljoin(url, image_element)
             verification.append((url, image_url))
             url = urljoin(url, next_link)
-        return verification
+        verification = []
