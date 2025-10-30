@@ -12,11 +12,6 @@ header = {'User-Agent': str(ua.chrome)}
 
 
 class Comic:
-    def __init__(self, start_url: str, next_page_selector: str,
-                 comic_image_selector: str):
-        self.start_url = start_url
-        self.next_page_selector = next_page_selector
-        self.comic_image_selector = comic_image_selector
 
     def download(self, directory_name: str = "finalComic"):
         """
