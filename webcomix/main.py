@@ -18,12 +18,15 @@ def comics():
     """
     Shows all predefined webcomics
     """
-    comics_content = [
-        "{}: {}".format(key, value[0])
-        for key, value in sorted(supported_comics.items())
+    # Placeholder implementation
+    webcomics = [
+        "XKCD", 
+        "Penny Arcade", 
+        "Dilbert", 
+        "Dinosaur Comics", 
+        "The Oatmeal"
     ]
-
-    click.echo("\n".join(comics_content))
+    return webcomics
 
 
 @cli.command()
